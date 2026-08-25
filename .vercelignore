@@ -1,0 +1,27 @@
+# Files kept out of the Vercel build context / Python function bundle.
+# Vercel's Python runtime bundles every project file reachable at build time
+# (no tree-shaking), so trim what the Flask app does not need at runtime.
+
+# Build output for the Netlify static deploy — Vercel runs Flask directly
+public/
+
+# Other platforms' config
+netlify/
+netlify.toml
+
+# Local tooling, tests and fixtures
+tests/
+tools/
+scripts/
+
+# Large binaries that are not part of the running app
+*.rar
+preview_*.png
+
+# Unreferenced screenshots (not linked from the template, JS or CSS)
+static/images/other/
+static/images/Screenshot *.png
+static/images/images.lnk
+
+# Windows-only launcher
+start.bat

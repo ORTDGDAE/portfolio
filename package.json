@@ -1,0 +1,19 @@
+{
+  "name": "portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Alex Carter — premium portfolio. Flask app locally; pre-rendered static site + Netlify Function in production.",
+  "scripts": {
+    "build": "python3 build_static.py",
+    "flask": "python3 app.py",
+    "serve": "python3 -m http.server 8080 --directory public --bind 0.0.0.0",
+    "preview": "node tools/preview.mjs",
+    "test": "node --test",
+    "test:parity": "node scripts/check_parity.mjs",
+    "fixture": "python3 scripts/dump_flask_expected.py"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,43 @@
+# Netlify configuration — static publish + JavaScript functions
+#
+# Netlify runs Python at build time only (there is no Python functions
+# runtime), so `build_static.py` pre-renders the Flask/Jinja page into
+# `public/`, and the endpoints in app.py are served by
+# netlify/functions/api.js.
+
+[build]
+  command = "python3 build_static.py"
+  publish = "public"
+  functions = "netlify/functions"
+
+[build.environment]
+  # Used for the build-time pre-render (Flask + Jinja2 from requirements.txt).
+  PYTHON_VERSION = "3.11"
+  # Runtime for the Netlify Function in netlify/functions/.
+  NODE_VERSION = "22"
+
+# Legacy Flask routes, kept working after the merge into a single page.
+# Mirrors the redirect("/") in app.py (permanent, hence 301 rather than
+# Flask's default 302).
+[[redirects]]
+  from = "/v2"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/ai"
+  to = "/#suite"
+  status = 301
+
+# Every asset URL is stamped with ?v=<mtime> by app.py, so immutable caching
+# is safe: a changed file always gets a new URL.
+[[headers]]
+  for = "/static/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# The API is pseudo-realtime demo data — never let the CDN cache it.
+[[headers]]
+  for = "/api/*"
+  [headers.values]
+    Cache-Control = "no-store"

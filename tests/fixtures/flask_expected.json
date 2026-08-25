@@ -1,0 +1,177 @@
+{
+  "chat_badjson": {
+    "json": {
+      "ok": false,
+      "reply": "Please type a message."
+    },
+    "status": 400
+  },
+  "chat_by_key": {
+    "ai": {
+      "json": {
+        "ok": true,
+        "reply": "I craft AI prompts for code, content, and analytics \u2014 including a prompt library you can browse in the AI Prompt section."
+      },
+      "status": 200
+    },
+    "bot": {
+      "json": {
+        "ok": true,
+        "reply": "I build automated trading bots for forex and crypto \u2014 scalping, grid, and mean-reversion styles, all backtested."
+      },
+      "status": 200
+    },
+    "contact": {
+      "json": {
+        "ok": true,
+        "reply": "You can reach me through the contact form at the bottom of the page or via the social links."
+      },
+      "status": 200
+    },
+    "ea": {
+      "json": {
+        "ok": true,
+        "reply": "My Expert Advisor (EA) bots run 24/7 on MetaTrader with trend-following and grid strategies, averaging ~62% win-rate in backtests."
+      },
+      "status": 200
+    },
+    "experience": {
+      "json": {
+        "ok": true,
+        "reply": "I have several years building trading systems, AI tools, and full-stack apps. See the Experience timeline!"
+      },
+      "status": 200
+    },
+    "hello": {
+      "json": {
+        "ok": true,
+        "reply": "Hello! I'm your portfolio assistant. Ask me about EA bots, trading indicators, or AI prompts."
+      },
+      "status": 200
+    },
+    "hi": {
+      "json": {
+        "ok": true,
+        "reply": "Hi there! How can I help you explore this portfolio today?"
+      },
+      "status": 200
+    },
+    "indicator": {
+      "json": {
+        "ok": true,
+        "reply": "I design custom indicators: RSI divergence, VWAP bands, harmonic patterns, and ML-based signal scoring."
+      },
+      "status": 200
+    },
+    "location": {
+      "json": {
+        "ok": true,
+        "reply": "Based in Phnom Penh, Cambodia \u2014 available worldwide (remote)."
+      },
+      "status": 200
+    },
+    "prompt": {
+      "json": {
+        "ok": true,
+        "reply": "Great prompts are specific, structured, and give examples. Check the AI Prompt section for ready-to-use templates."
+      },
+      "status": 200
+    },
+    "skill": {
+      "json": {
+        "ok": true,
+        "reply": "Core skills: Python, Flask, MQL4/5, Pine Script, AI/ML, and modern front-end (HTML/CSS/JS)."
+      },
+      "status": 200
+    },
+    "thanks": {
+      "json": {
+        "ok": true,
+        "reply": "You're welcome! Anything else you'd like to know?"
+      },
+      "status": 200
+    },
+    "trading": {
+      "json": {
+        "ok": true,
+        "reply": "My trading systems combine technical indicators with risk management \u2014 never risking more than 1-2% per trade."
+      },
+      "status": 200
+    }
+  },
+  "chat_empty": {
+    "json": {
+      "ok": false,
+      "reply": "Please type a message."
+    },
+    "status": 400
+  },
+  "chat_fallback_pool": [
+    "I'm a demo assistant \u2014 try asking about 'trading', 'EA bots', or 'skills'.",
+    "Interesting! Tell me more, or ask about EA bots, indicators, or AI prompts.",
+    "Let's explore! Check the Experience and AI Prompt sections for details."
+  ],
+  "chat_fallback_probe": "zzzz qqqq",
+  "chat_get_status": 405,
+  "chat_question": {
+    "message": "what about xyz?",
+    "reply": "Great question! For specifics on EA bots, indicators, or AI prompts, browse the sections above \u2014 or ask about 'experience', 'skills', or 'contact'."
+  },
+  "ea": {
+    "json": {
+      "bots": [
+        {
+          "id": "ea-01",
+          "name": "Emerald Trend",
+          "pair": "EUR/USD",
+          "profit": 18.4,
+          "strategy": "Trend Following",
+          "trades": 1280,
+          "win_rate": 64
+        },
+        {
+          "id": "ea-02",
+          "name": "Grid Phantom",
+          "pair": "XAU/USD",
+          "profit": 22.1,
+          "strategy": "Grid",
+          "trades": 3120,
+          "win_rate": 58
+        },
+        {
+          "id": "ea-03",
+          "name": "Scalp Vortex",
+          "pair": "GBP/JPY",
+          "profit": 14.7,
+          "strategy": "Scalping",
+          "trades": 5400,
+          "win_rate": 61
+        }
+      ]
+    },
+    "status": 200
+  },
+  "health": {
+    "keys": [
+      "status",
+      "time"
+    ],
+    "status_value": "ok"
+  },
+  "indicator": {
+    "keys": [
+      "price",
+      "rsi",
+      "series",
+      "ts"
+    ],
+    "max_decimals": 5,
+    "price_is_last_tick": true,
+    "rsi_range": [
+      35,
+      70
+    ],
+    "series_length": 40
+  },
+  "unknown_api_status": 404
+}
