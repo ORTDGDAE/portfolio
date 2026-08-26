@@ -1,0 +1,12 @@
+{
+  "name": "portfolio",
+  "version": "1.0.0",
+  "description": "Premium portfolio with Flask backend",
+  "private": true,
+  "scripts": {
+    "install-insights": "npm install"
+  },
+  "dependencies": {
+    "@vercel/speed-insights": "^1.0.12"
+  }
+}
