@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alex Carter — Premium Portfolio</title>
+  <meta name="description" content="Premium portfolio — Trading Systems, AI, EA Bots, AI Suite & Full-Stack Engineering." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <!-- Inline font fallbacks (preview is sandboxed); Google Fonts load in real browser -->
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Manrope:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v={{ v_css }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/uicons.css') }}?v={{ v_uicons }}" />
+  
+  <!-- Vercel Web Analytics -->
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+
+  <!-- ===== LIVE WEBGL BACKGROUND (Velaris-style animated gradient) ===== -->
+  <canvas id="velaris" class="velaris" aria-hidden="true"></canvas>
+  <div class="velaris-veil" aria-hidden="true"></div>
+
+  <!-- ===================== PRELOADER ===================== -->
+  <div class="preloader" id="preloader">
+    <div class="preloader__logo">
+      <span class="preloader__mark">AC</span>
+      <svg class="preloader__ring" viewBox="0 0 120 120">
+        <circle cx="60" cy="60" r="54" />
+      </svg>
+    </div>
+    <p class="preloader__text">Crafting premium experience<span class="dots">...</span></p>
+  </div>
+
+  <!-- ===================== CURSOR ===================== -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-dot" id="cursorDot"></div>
+
+  <!-- ===================== PROGRESS BAR ===================== -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- ===================== NAVBAR ===================== -->
+  <header class="nav" id="nav">
+    <div class="container nav__inner">
+      <nav class="nav__links" id="navLinks">
+        <a href="#hero" class="nav__link">Home</a>
+        <a href="#profile" class="nav__link">About</a>
+        <a href="#services" class="nav__link">Services</a>
+        <a href="#gallery" class="nav__link">Work</a>
+        <a href="#suite" class="nav__link">AI Suite</a>
+        <a href="#trading" class="nav__link">Trading</a>
+        <a href="#pricing" class="nav__link">Pricing</a>
+        <a href="#testimonials" class="nav__link">Reviews</a>
+        <a href="#contact" class="nav__link nav__cta magnetic">Contact</a>
+      </nav>
+      <button class="nav__toggle" id="navToggle" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===================== DOT NAV (side) ===================== -->
+  <nav class="dotnav" id="dotNav" aria-label="Section navigation"></nav>
+
+  <main>
+    <!-- ===================== HERO / INTRODUCTION ===================== -->
+<section class="hero" id="hero">
+      <div class="container hero__content">
+        <p class="hero__kicker reveal in" style="transition-delay: 0s;">✦ Trading Indicators · Graphic Design · Vibe Coder</p>
+        <h1 class="hero__title">
+          <span class="reveal-line in" style="transition-delay: 0.08s;">Building the</span>
+          <span class="reveal-line in" style="transition-delay: 0.16s;"><span class="gradient-text">future</span> of</span>
+          <span class="reveal-line in" style="transition-delay: 0.24s;">algorithmic <span class="outline-text">trading</span></span>
+        </h1>
+        <p class="hero__desc reveal in" style="transition-delay: 0s;">
+          I'm <strong>Sin Chanpanharith</strong> — a graphic designer, content planner,
+          trading indicators, AI tools, and vibe coding digital experiences.
+          Precision, performance, and a relentless pursuit of clean design.
+        </p>
+        <div class="hero__actions reveal in" style="transition-delay: 0.08s;">
+          <a href="#gallery" class="btn btn--primary magnetic" style="">Explore My Work</a>
+          <a href="#contact" class="btn btn--ghost magnetic" style="">Let's Talk</a>
+        </div>
+        <div class="hero__stats reveal in" style="transition-delay: 0.16s;">
+          
+          <div class="stat"><span class="stat__num" data-count="2">1+</span><span class="stat__label">Years Experience</span></div>
+          
+          <div class="stat"><span class="stat__num" data-count="20">120+</span><span class="stat__label">Projects Delivered</span></div>
+          
+          <div class="stat"><span class="stat__num" data-count="62">62</span><span class="stat__label">Avg Strategy Win-Rate</span></div>
+          
+          <div class="stat"><span class="stat__num" data-count="20">20</span><span class="stat__label">Projects</span></div>
+          
+        </div>
+      </div>
+      <div class="hero__scroll">
+        <span>Scroll</span>
+        <div class="hero__scroll-line"></div>
+      </div>
+    </section>
+
+    <!-- ===================== MARQUEE ===================== -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>EA BOTS</span><span>◆</span><span>TRADING INDICATORS</span><span>◆</span>
+        <span>AI SUITE</span><span>◆</span><span>FLASK</span><span>◆</span>
+        <span>PYTHON</span><span>◆</span><span>MQL4 / MQL5</span><span>◆</span>
+        <span>PINE SCRIPT</span><span>◆</span><span>AI CHAT</span><span>◆</span>
+        <span>EA BOTS</span><span>◆</span><span>TRADING INDICATORS</span><span>◆</span>
+        <span>AI SUITE</span><span>◆</span><span>FLASK</span><span>◆</span>
+      </div>
+    </div>
+
+    <!-- ===================== PROFILE / ABOUT ===================== -->
+    <section class="section" id="profile">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="section__tag">01 — About</span>
+          <h2 class="section__title">Who I Am</h2>
+        </div>
+        <div class="profile">
+          <div class="profile__photo reveal">
+            <div class="profile__photo-frame">
+              <img src="{{ url_for('static', filename='images/avatar.jpg') }}" alt="Profile photo" class="profile__img" />
+            </div>
+            <div class="profile__badge">
+              <span class="pulse-dot"></span> Available for work
+            </div>
+          </div>
+          <div class="profile__info">
+            <h3 class="profile__name reveal">SIN CHANPANHARITH</h3>
+            <p class="profile__role reveal">Graphic Designer · Content Planner · Vibe Coder</p>
+            <p class="profile__bio reveal">
+              I blend creative design with strategic content planning. From visually striking
+              trading indicators to engaging AI-powered experiences, I turn ideas into
+              compelling digital solutions. I care deeply about aesthetics, user engagement,
+              and clean architecture.
+            </p>
+            <div class="skills reveal">
+              <div class="skill"><span>Design Tools</span><div class="skill__bar"><i style="--w:95%"></i></div></div>
+              <div class="skill"><span>Python Flask</span><div class="skill__bar"><i style="--w:90%"></i></div></div>
+              <div class="skill"><span>AI / Machine Learning</span><div class="skill__bar"><i style="--w:85%"></i></div></div>
+              <div class="skill"><span>Trading Indicators</span><div class="skill__bar"><i style="--w:92%"></i></div></div>
+              <div class="skill"><span>Content Planner</span><div class="skill__bar"><i style="--w:88%"></i></div></div>
+            </div>
+            <a href="#contact" class="btn btn--primary reveal magnetic">Download / Contact</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SERVICES ===================== -->
+   <section class="section section--alt" id="services">
+      <div class="container">
+        <div class="section__head reveal in" style="transition-delay: 0.16s;">
+          <span class="section__tag">02 — Services</span>
+          <h2 class="section__title">What I <span class="green">Do</span></h2>
+        </div>
+        <div class="svc-grid">
+          
+          
+          <article class="svc-card tilt reveal in" style="transition-delay: 0.24s;">
+            <div class="svc-card__img" style="background-image:url('/static/images/img-trading.jpg')"></div>
+            <span class="svc-card__num">01</span>
+            <div class="svc-card__body">
+              <div class="svc-card__icon"><i class="fi-ss-robot"></i></div>
+              <h3>EA Bots</h3>
+              <p>Automated MetaTrader EAs — trend, grid &amp; scalping, 24/7.</p>
+            </div>
+          </article>
+          
+          <article class="svc-card tilt reveal in" style="transition-delay: 0s;">
+            <div class="svc-card__img" style="background-image:url('/static/images/img-data.jpg')"></div>
+            <span class="svc-card__num">02</span>
+            <div class="svc-card__body">
+              <div class="svc-card__icon"><i class="fi-ss-chart-candlestick"></i></div>
+              <h3>Indicators</h3>
+              <p>Custom RSI, VWAP, harmonic &amp; ML-signal indicators.</p>
+            </div>
+          </article>
+          
+          <article class="svc-card tilt reveal in" style="transition-delay: 0.08s;">
+            <div class="svc-card__img" style="background-image:url('/static/images/img-ainet.jpg')"></div>
+            <span class="svc-card__num">03</span>
+            <div class="svc-card__body">
+              <div class="svc-card__icon"><i class="fi-ss-brain"></i></div>
+              <h3>AI Engineering</h3>
+              <p>LLM apps, chatbots &amp; ML pipelines — production-ready.</p>
+            </div>
+          </article>
+          
+          <article class="svc-card tilt reveal in" style="transition-delay: 0.16s;">
+            <div class="svc-card__img" style="background-image:url('/static/images/img-code.jpg')"></div>
+            <span class="svc-card__num">04</span>
+            <div class="svc-card__body">
+              <div class="svc-card__icon"><i class="fi-ss-laptop-code"></i></div>
+              <h3>Full-Stack</h3>
+              <p>Flask / FastAPI backends + modern responsive front-ends.</p>
+            </div>
+          </article>
+          
+          <article class="svc-card tilt reveal in" style="transition-delay: 0.24s;">
+            <div class="svc-card__img" style="background-image:url('/static/images/img-mobile.jpg')"></div>
+            <span class="svc-card__num">05</span>
+            <div class="svc-card__body">
+              <div class="svc-card__icon"><i class="fi-ss-palette"></i></div>
+              <h3>AI Editor</h3>
+              <p>Format settings for AI-generated content &amp; In every mood and tune.</p>
+            </div>
+          </article>
+          
+          <article class="svc-card tilt reveal in" style="transition-delay: 0s;">
+            <div class="svc-card__img" style="background-image:url('/static/images/img-desk.jpg')"></div>
+            <span class="svc-card__num">06</span>
+            <div class="svc-card__body">
+              <div class="svc-card__icon"><i class="fi-ss-gears"></i></div>
+              <h3>Automation</h3>
+              <p>Workflows, bots &amp; integrations that save hours daily.</p>
+            </div>
+          </article>
+          
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== EXPERIENCE ===================== -->
+    <section class="section" id="experience">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="section__tag">03 — Experience</span>
+          <h2 class="section__title">My Journey</h2>
+        </div>
+        <div class="timeline">
+          <div class="timeline__item reveal">
+            <div class="timeline__dot"></div>
+            <div class="timeline__card">
+              <span class="timeline__year">2025 — Now</span>
+              <h3>Graphic Designer Freelancer</h3>
+              <p class="timeline__co">Multi-Media</p>
+              <p>Architected a multi-strategy EA framework and an AI signal engine processing millions of ticks daily.</p>
+            </div>
+          </div>
+          <div class="timeline__item reveal">
+            <div class="timeline__dot"></div>
+            <div class="timeline__card">
+              <span class="timeline__year">2026-Now</span>
+              <h3>Vibe Coding AI</h3>
+              <p class="timeline__co">Python/Flask Language</p>
+              <p>Built Flask platforms, NLP pipelines, POS systems, and chat assistants project.</p>
+            </div>
+          </div>
+          <div class="timeline__item reveal">
+            <div class="timeline__dot"></div>
+            <div class="timeline__card">
+              <span class="timeline__year">2026</span>
+              <h3>Trading Systems Developer</h3>
+              <p class="timeline__co">Freelance</p>
+              <p>Delivered custom indicators, EAs, and risk-management dashboards for retail and prop traders.</p>
+            </div>
+          </div>
+          <div class="timeline__item reveal">
+            <div class="timeline__dot"></div>
+            <div class="timeline__card">
+              <span class="timeline__year">2022-2026</span>
+              <h3>Management Information Systems</h3>
+              <p class="timeline__co">Setec Institute</p>
+              <p>Specialised in IT, Multi-Media, Management. Graduated with honors.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== EXPERIENCE POSTERS ===================== -->
+    <section class="section section--alt" id="poster">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="section__tag">04 — Experience Posters</span>
+          <h2 class="section__title">My Career, in <span class="green">Posters</span></h2>
+          <p class="section__sub">Each chapter of my journey, designed as a poster. Hover to reveal the story.</p>
+        </div>
+        <div class="posters">
+          <article class="eposter reveal">
+            <div class="eposter__img" style="background-image:url('{{ url_for('static', filename='images/gallery-dashboard.jpg') }}')"></div>
+            <div class="eposter__body">
+              <span class="eposter__tag">2023 — Now</span>
+              <h3>Lead Algorithmic Engineer</h3>
+              <p class="eposter__co">QuantEdge Labs</p>
+              <p class="eposter__desc">Architected a multi-strategy EA framework and an AI signal engine processing millions of ticks daily.</p>
+            </div>
+          </article>
+          <article class="eposter reveal">
+            <div class="eposter__img" style="background-image:url('{{ url_for('static', filename='images/gallery-ai.jpg') }}')"></div>
+            <div class="eposter__body">
+              <span class="eposter__tag">2020 — 2023</span>
+              <h3>AI / Full-Stack Developer</h3>
+              <p class="eposter__co">NeuraSoft</p>
+              <p class="eposter__desc">Built Flask platforms, NLP pipelines, and chat assistants used by 40+ enterprise clients.</p>
+            </div>
+          </article>
+          <article class="eposter reveal">
+            <div class="eposter__img" style="background-image:url('{{ url_for('static', filename='images/gallery-charts.jpg') }}')"></div>
+            <div class="eposter__body">
+              <span class="eposter__tag">2017 — 2020</span>
+              <h3>Trading Systems Developer</h3>
+              <p class="eposter__co">Freelance</p>
+              <p class="eposter__desc">Delivered custom indicators, EAs, and risk-management dashboards for retail and prop traders.</p>
+            </div>
+          </article>
+          <article class="eposter reveal">
+            <div class="eposter__img" style="background-image:url('{{ url_for('static', filename='images/gallery-workspace.jpg') }}')"></div>
+            <div class="eposter__body">
+              <span class="eposter__tag">2015 — 2017</span>
+              <h3>B.Sc. Computer Science</h3>
+              <p class="eposter__co">University of Technology</p>
+              <p class="eposter__desc">Specialised in machine learning and financial computing. Graduated with honors.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== VIDEO & IMAGE GALLERY ===================== -->
+    <section class="section" id="gallery">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="section__tag">05 — Video &amp; Image</span>
+          <h2 class="section__title">Showcase Gallery</h2>
+        </div>
+        <p class="section__sub">Hover to pause &amp; reveal the title · click to view full-screen. Swap files in <code>static/images/</code>.</p>
+        <div class="gmarquee" id="gMarquee">
+          <div class="gmarquee__fade gmarquee__fade--l"></div>
+          <div class="gmarquee__fade gmarquee__fade--r"></div>
+          <div class="gmarquee__track" id="gTrack">
+            <div class="gcard gcard--video" data-video="https://youtu.be/q1pqVwpD6gc">
+              <div class="gcard__img" style="background-image:url('{{ url_for('static', filename='images/gallery-showreel.jpg') }}')"></div>
+              <span class="gcard__play"><i class="fi-ss-play"></i></span>
+              <div class="gcard__overlay"><span class="gcard__title">Showreel · 2026</span></div>
+            </div>
+            <div class="gcard" data-img="{{ url_for('static', filename='images/gallery-dashboard.jpg') }}">
+              <div class="gcard__img" style="background-image:url('{{ url_for('static', filename='images/gallery-dashboard.jpg') }}')"></div>
+              <div class="gcard__overlay"><span class="gcard__title">EA Dashboard</span></div>
+            </div>
+            <div class="gcard" data-img="{{ url_for('static', filename='images/gallery-charts.jpg') }}">
+              <div class="gcard__img" style="background-image:url('{{ url_for('static', filename='images/gallery-charts.jpg') }}')"></div>
+              <div class="gcard__overlay"><span class="gcard__title">Live Charts</span></div>
+            </div>
+            <div class="gcard" data-img="{{ url_for('static', filename='images/gallery-ai.jpg') }}">
+              <div class="gcard__img" style="background-image:url('{{ url_for('static', filename='images/gallery-ai.jpg') }}')"></div>
+              <div class="gcard__overlay"><span class="gcard__title">AI Assistant</span></div>
+            </div>
+            <div class="gcard" data-img="{{ url_for('static', filename='images/gallery-workspace.jpg') }}">
+              <div class="gcard__img" style="background-image:url('{{ url_for('static', filename='images/gallery-workspace.jpg') }}')"></div>
+              <div class="gcard__overlay"><span class="gcard__title">Workspace</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- LIGHTBOX MODAL -->
+        <div class="lightbox" id="lightbox" aria-hidden="true">
+          <button class="lightbox__close" id="lbClose" aria-label="Close">✕</button>
+          <button class="lightbox__nav lightbox__nav--prev" id="lbPrev" aria-label="Previous">‹</button>
+          <div class="lightbox__content" id="lbContent"></div>
+          <button class="lightbox__nav lightbox__nav--next" id="lbNext" aria-label="Next">›</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== LIVE IMAGE WALL ===================== -->
+    <section class="section section--alt" id="wall">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="section__tag">// always live</span>
+          <h2 class="section__title">The <span class="green">Image Wall</span></h2>
+          <p class="section__sub">A living mosaic of work, products &amp; screens — hover to pause the motion.</p>
+        </div>
+      </div>
+      <div class="wall">
+        <div class="wall__row wall__row--l js-dup">
+          <div class="wtile"><img src="{{ url_for('static', filename='images/gallery-showreel.jpg') }}" alt="Showreel"><span>Showreel</span></div>
+          <div class="wtile"><img src="{{ url_for('static', filename='images/img-trading.jpg') }}" alt="Trading"><span>Trading</span></div>
+          <div class="wtile"><img src="{{ url_for('static', filename='images/gallery-dashboard.jpg') }}" alt="Dashboard"><span>Dashboard</span></div>
+          <div class="wtile"><img src="{{ url_for('static', filename='images/img-ainet.jpg') }}" alt="AI Core"><span>AI Core</span></div>
+          <div class="wtile"><img src="{{ url_for('static', filename='images/gallery-charts.jpg') }}" alt="Charts"><span>Charts</span></div>
+          <div class="wtile"><img src="{{ url_for('static', filename='images/img-code.jpg') }}" alt="Code"><span>Code</span></div>
+        </div>
+        <div class="wall__row wall__row--r js-dup">
+          <div class="wtile"><img src="{{ url_for('static', filename='images/gallery-ai.jpg') }}" alt="Assistant"><span>Assistant</span></div>
+          <div class="wtile"><img src="{{ url_for('static', filename='images/img-data.jpg') }}" alt="Analytics"><span>Analytics</span></div>
+          <div class="wtile"><img src="{{ url_for('static', filename='images/gallery-workspace.jpg') }}" alt="Workspace"><span>Workspace</span></div>
+          <div class="wtile"><img src="{{ url_for('static', filename='images/img-mobile.jpg') }}" alt="Mobile"><span>Mobile</span></div>
+          <div class="wtile"><img src="{{ url_for('static', filename='images/ai-website-tall.jpg') }}" alt="AI Web"><span>AI Web</span></div>
+          <div class="wtile"><img src="{{ url_for('static', filename='images/img-desk.jpg') }}" alt="Desk"><span>Desk</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== AI SUITE (folded in) ===================== -->
+    <section class="section section--alt" id="suite">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="section__tag">06 — AI Suite</span>
+          <h2 class="section__title">The <span class="green">AI Suite</span></h2>
+          <p class="section__sub">Six AI products I build — from an in-browser game opponent to adaptive trading EAs. Premium, practical, shipped.</p>
+        </div>
+        <div class="suite-grid">
+          {% for f in features %}
+          <article class="scard tilt reveal">
+            <div class="scard__top">
+              <span class="scard__icon"><i class="{{ f.icon }}"></i></span>
+              <span class="scard__status status--{{ 'live' if f.status == 'Live' else 'beta' }}"><span class="pulse"></span>{{ f.status }}</span>
+            </div>
+            <div class="scard__tag">{{ f.tag }}</div>
+            <h3>{{ f.name }}</h3>
+            <p>{{ f.desc }}</p>
+            <div class="scard__chips">{% for t in f.tags %}<span>{{ t }}</span>{% endfor %}</div>
+          </article>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== AI WEBSITE (REFERENCE) ===================== -->
+    <section class="section" id="aiweb">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="section__tag">07 — AI Website</span>
+          <h2 class="section__title">A Live <span class="green">AI Website</span></h2>
+          <p class="section__sub">A real, AI-powered website. Preview it below — then open the live version.</p>
+        </div>
+        <div class="webref reveal">
+          <a class="webref__browser" href="#" target="_blank" rel="noopener" aria-label="Visit the AI website">
+            <div class="webref__bar">
+              <span class="webref__dots"><i></i><i></i><i></i></span>
+              <span class="webref__url"><span class="lock">🔒</span> https://your-ai-website.com</span>
+              <span class="webref__ext">↗</span>
+            </div>
+            <div class="webref__screen">
+              <img src="{{ url_for('static', filename='images/ai-website-tall.jpg') }}" alt="AI website preview" loading="lazy" />
+            </div>
+          </a>
+          <div class="webref__side">
+            <span class="webref__tag">// reference project</span>
+            <h3>AI-Powered Website</h3>
+            <p>A fully AI-driven website with built-in chat, smart search and automation — fast, modern and responsive.</p>
+            <ul class="webref__feats">
+              <li><span>✓</span> AI chat &amp; smart search built-in</li>
+              <li><span>✓</span> Real-time data &amp; automation</li>
+              <li><span>✓</span> Premium, fully responsive UI</li>
+            </ul>
+            <a href="#" target="_blank" rel="noopener" class="btn btn--primary magnetic">Visit Website →</a>
+            <p class="webref__note">Tip: set the <code>href</code> to your live URL and swap <code>ai-website-tall.jpg</code> for your own screenshot.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== EA BOTS & INDICATOR TRADING ===================== -->
+    <section class="section section--alt" id="trading">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="section__tag">08 — EA Bots &amp; Trading</span>
+          <h2 class="section__title">Algorithmic Arsenal</h2>
+          <p class="section__sub">Expert Advisors, custom indicators, and live market data.</p>
+        </div>
+
+        <div class="bigimg reveal"><img src="{{ url_for('static', filename='images/img-desk.jpg') }}" alt="Algorithmic trading desk" loading="lazy" /></div>
+
+        <!-- EA BOTS -->
+        <div class="cards">
+          <div class="card reveal">
+            <div class="card__icon"><i class="fi-ss-arrow-trend-up"></i></div>
+            <h3>Emerald Trend</h3>
+            <p class="card__sub">Trend Following · EUR/USD</p>
+            <div class="card__metric"><span>Win Rate</span><strong>64%</strong></div>
+            <div class="card__metric"><span>Trades</span><strong>1,280</strong></div>
+            <div class="card__metric"><span>Profit</span><strong>+18.4%</strong></div>
+          </div>
+          <div class="card reveal">
+            <div class="card__icon"><i class="fi-ss-grid"></i></div>
+            <h3>Grid Phantom</h3>
+            <p class="card__sub">Grid Strategy · XAU/USD</p>
+            <div class="card__metric"><span>Win Rate</span><strong>58%</strong></div>
+            <div class="card__metric"><span>Trades</span><strong>3,120</strong></div>
+            <div class="card__metric"><span>Profit</span><strong>+22.1%</strong></div>
+          </div>
+          <div class="card reveal">
+            <div class="card__icon"><i class="fi-ss-bolt"></i></div>
+            <h3>Scalp Vortex</h3>
+            <p class="card__sub">Scalping · GBP/JPY</p>
+            <div class="card__metric"><span>Win Rate</span><strong>61%</strong></div>
+            <div class="card__metric"><span>Trades</span><strong>5,400</strong></div>
+            <div class="card__metric"><span>Profit</span><strong>+14.7%</strong></div>
+          </div>
+        </div>
+
+        <!-- LIVE INDICATOR CHART -->
+        <div class="chartbox reveal">
+          <div class="chartbox__head">
+            <h3><i class="fi-ss-chart-candlestick"></i> Live Indicator Demo</h3>
+            <div class="chartbox__legend">
+              <span><i class="lg lg--green"></i> Price Tick</span>
+              <span class="rsi-badge">RSI: <b id="rsiVal">--</b></span>
+              <button class="btn btn--mini" id="refreshChart"><i class="fi-ss-refresh"></i> Refresh</button>
+            </div>
+          </div>
+          <canvas id="liveChart" height="260"></canvas>
+          <p class="chartbox__note">Pseudo-realtime data from <code>/api/indicator</code> · for demonstration only.</p>
+        </div>
+
+        <!-- INDICATORS LIST -->
+        <div class="indicators reveal">
+          <div class="indicator"><span class="indicator__icon"><i class="fi-ss-chart-connected"></i></span><div><strong>RSI Divergence</strong><p>Detect hidden reversals with multi-timeframe confirmation.</p></div></div>
+          <div class="indicator"><span class="indicator__icon"><i class="fi-ss-target"></i></span><div><strong>VWAP Bands</strong><p>Dynamic volatility bands for intraday mean reversion.</p></div></div>
+          <div class="indicator"><span class="indicator__icon"><i class="fi-ss-sparkles"></i></span><div><strong>ML Signal Score</strong><p>Gradient-boosted probability model for trade entries.</p></div></div>
+          <div class="indicator"><span class="indicator__icon"><i class="fi-ss-network"></i></span><div><strong>Harmonic Patterns</strong><p>Auto-detect Gartley, Bat &amp; Crab formations.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PRICING ===================== -->
+    <section class="section" id="pricing">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="section__tag">09 — Pricing</span>
+          <h2 class="section__title">Simple, <span class="green">Transparent</span> Pricing</h2>
+        </div>
+        <div class="pricing-grid">
+          {% for p in pricing %}
+          <article class="pcard reveal {{ 'pcard--feat' if p.featured else '' }}">
+            {% if p.featured %}<span class="pcard__tag">Most Popular</span>{% endif %}
+            <h3>{{ p.name }}</h3>
+            <div class="pcard__amt"><strong>{{ p.price }}</strong> <small>{{ p.period }}</small></div>
+            <ul>{% for f in p.features %}<li>{{ f }}</li>{% endfor %}</ul>
+            <a href="#contact" class="btn btn--ghost magnetic">Choose {{ p.name }}</a>
+          </article>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== TESTIMONIALS ===================== -->
+    <section class="section section--alt" id="testimonials">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="section__tag">10 — Reviews</span>
+          <h2 class="section__title">Trusted by <span class="green">Traders &amp; Founders</span></h2>
+        </div>
+      </div>
+      <div class="tmq">
+        <div class="tmq__fade tmq__fade--l"></div>
+        <div class="tmq__fade tmq__fade--r"></div>
+        <div class="tmq__track js-dup">
+          {% for t in testimonials %}
+          <figure class="trev">
+            <div class="trev__stars">{{ '★' * t.rating }}</div>
+            <blockquote>"{{ t.quote }}"</blockquote>
+            <figcaption><strong>{{ t.name }}</strong><span>{{ t.role }}</span></figcaption>
+          </figure>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== BLOG ===================== -->
+    <section class="section" id="blog">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="section__tag">11 — Blog</span>
+          <h2 class="section__title">Latest <span class="green">Writing</span></h2>
+        </div>
+        <div class="blog-grid">
+          {% for p in posts %}
+          <article class="bpost reveal">
+            <div class="bpost__img" style="background-image:url('{{ url_for('static', filename='images/' ~ p.img) }}')"><span class="bpost__tag">{{ p.tag }}</span></div>
+            <div class="bpost__body">
+              <small>{{ p.date }}</small>
+              <h3>{{ p.title }}</h3>
+              <a href="#">Read →</a>
+            </div>
+          </article>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== AI CHAT DEMO ===================== -->
+    <section class="section section--alt" id="chat">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="section__tag">12 — AI Chat</span>
+          <h2 class="section__title">Talk to My Assistant</h2>
+          <p class="section__sub">A demo chatbot powered by the Flask <code>/api/chat</code> endpoint.</p>
+        </div>
+        <div class="chat reveal">
+          <div class="chat__window" id="chatWindow">
+            <div class="chat__msg chat__msg--bot"><span class="chat__avatar">AI</span><p>Hi! I'm Chanpanha's portfolio assistant. Ask me about <b>Graphic Design</b>, <b>indicators</b>, or <b>AI prompts</b>.</p></div>
+          </div>
+          <div class="chat__chips">
+            <button class="chip" data-q="EA bots"><i class="fi-ss-robot"></i> EA bots</button>
+            <button class="chip" data-q="trading indicators"><i class="fi-ss-chart-candlestick"></i> Indicators</button>
+            <button class="chip" data-q="skills"><i class="fi-ss-brain"></i> Skills</button>
+            <button class="chip" data-q="contact"><i class="fi-ss-envelope"></i> Contact</button>
+          </div>
+          <form class="chat__input" id="chatForm">
+            <input type="text" id="chatInput" placeholder="Type your message..." autocomplete="off" />
+            <button type="submit" class="btn btn--primary">Send</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== LOCATION & FAVORITES ===================== -->
+    <section class="section" id="location">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="section__tag">13 — Location &amp; Favorites</span>
+          <h2 class="section__title">Based &amp; Inspired</h2>
+        </div>
+        <div class="locgrid">
+          <div class="locmap reveal">
+            <iframe class="locmap__frame" src="https://maps.google.com/maps?q=Phnom+Penh,+Cambodia&z=12&output=embed" title="Phnom Penh, Cambodia — map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+            <div class="locmap__label"><i class="fi-ss-marker"></i> Phnom Penh, Cambodia</div>
+            <div class="locmap__tz">GMT+7 · Available worldwide (remote)</div>
+          </div>
+          <div class="fav reveal">
+            <h3><i class="fi-ss-heart"></i> Favorites &amp; Interests</h3>
+            <div class="fav__tags">
+              <span>Algorithmic Trading</span><span>AI / LLMs</span><span>Python</span>
+              <span>Minimalist Design</span><span>Jazz &amp; Lo-Fi</span><span>Coffee</span>
+              <span>Cycling</span><span>Chess</span><span>Open Source</span>
+              <span>Sci-Fi Films</span><span>Photography</span><span>Markets</span>
+            </div>
+            <h3 class="fav__now"><i class="fi-ss-target"></i> Currently</h3>
+            <ul class="fav__list">
+              <li>Building a multi-asset EA framework</li>
+              <li>Exploring agentic AI workflows</li>
+              <li>Studying market microstructure</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CONTACT ===================== -->
+    <section class="section section--alt" id="contact">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="section__tag">14 — Contact</span>
+          <h2 class="section__title">Let's Build Together</h2>
+          <p class="section__sub">Have a project, an EA idea, or just want to say hi? Drop a message.</p>
+        </div>
+        <div class="contact">
+          <form class="contact__form reveal" id="contactForm">
+            <div class="field"><label>Your Name</label><input type="text" name="name" required /></div>
+            <div class="field"><label>Email</label><input type="email" name="email" required /></div>
+            <div class="field"><label>Subject</label><input type="text" name="subject" /></div>
+            <div class="field"><label>Message</label><textarea name="message" rows="4" required></textarea></div>
+            <button type="submit" class="btn btn--primary btn--full magnetic">Send Message ✦</button>
+            <p class="contact__note" id="contactNote"></p>
+          </form>
+          <aside class="contact__aside reveal">
+            <h3>Direct Channels</h3>
+            <a class="contact__line" href="https://mail.google.com/mail/u/0/?fs=1&to=panharith1907@gmail.com&tf=cm"><i class="fi-ss-envelope"></i> hello@panharith1907@gmail.com</a>
+            <a class="contact__line" href="https://t.me/panharith402"><i class="fi-ss-paper-plane"></i> Telegram · @panharith402</a>
+            <a class="contact__line" href="https://github.com/ORTDGDAE"><i class="fi-ss-code-branch"></i> GitHub · /@panharith402</a>
+            <a class="contact__line" href="https://www.facebook.com/monster.gmk"><i class="fi-ss-link"></i> Facebook · /@panharith402</a>
+            <div class="contact__card">
+              <strong>⏱ Response time</strong>
+              <p>Usually within 24 hours, Mon–Fri (GMT+7).</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <a href="#hero" class="footer__brand">Chanpanha<span class="green">Rith</span></a>
+      <p class="footer__copy">© <span id="year"></span> Chanpanha Rith · Crafted with precision &amp; Python Flask.</p>
+      <div class="footer__social">
+        <a href="#">GH</a><a href="#">IN</a><a href="#">X</a><a href="#">TG</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to top -->
+  <button class="totop" id="toTop" aria-label="Back to top"><i class="fi-ss-arrow-up"></i></button>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}?v={{ v_js }}"></script>
+</body>
+</html>
